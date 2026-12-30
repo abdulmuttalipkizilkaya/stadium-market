@@ -3,7 +3,7 @@ self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','./ind
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('stadium-market-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
 self.onfetch=e=>{
  const r=e.request
- if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return
+ if(r.method!=='GET'||new URL(r.url).origin!==location.origin||r.url.startsWith(self.registration.scope+'test/'))return
  if(r.mode==='navigate'){
   e.respondWith((async()=>{
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3500)
