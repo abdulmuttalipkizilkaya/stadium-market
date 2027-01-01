@@ -1,4 +1,4 @@
-const key='sm-training-c4e295c838da',scope=self.registration.scope
+const key='sm-training-0834d76ed73b',scope=self.registration.scope
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.add(new Request(scope,{cache:'reload'}))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('sm-training-')&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
 self.onfetch=e=>{
