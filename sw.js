@@ -1,4 +1,4 @@
-const version='stadium-market-996c567e4744'
+const version='stadium-market-5d7a1ec06682'
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('stadium-market-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
 self.onfetch=e=>{
